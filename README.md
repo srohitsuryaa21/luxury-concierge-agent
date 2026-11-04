@@ -78,10 +78,16 @@ The model contributes judgement and nothing else.
 | Whether to re-configure | Conditional graph edge |
 | Writing the summary | LLM, grounded in retrieved knowledge |
 
-Every value the model returns must already exist in the catalogue database. A
-configuration containing an invented finish is discarded whole - not patched -
-and the rule-based proposal takes over. No path exists by which a language model
-can influence a price, a lead time, or an availability status.
+Every value the model returns is checked against the catalogue database. What
+happens to one that is not there depends on where it appears. An invented core
+material - model, finish, leather, veneer or wheel - discards the whole proposal
+and the rule-based configuration takes over, because a configuration is a
+coherent set rather than a bag of parts. An invented option is dropped on its own
+and the rest stands, since options are additive. Both kinds are reported in the
+response and shown in the UI, so a rejection never passes unnoticed.
+
+No path exists by which a language model can influence a price, a lead time, or
+an availability status.
 
 Each answer records whether the brief and the configuration came from the model
 or the fallback rules, and the UI shows it.

@@ -3,8 +3,14 @@
 Two decisions are delegated to the LLM: understanding the brief, and proposing a
 configuration. Both are constrained on the way out - the brief is validated by a
 Pydantic schema that contains no commercial fields, and every item in a proposal
-must already exist in the catalogue database. Anything the model returns that
-fails validation is discarded and the deterministic rules take over.
+is checked against the catalogue database.
+
+What happens to a value that is not in the catalogue depends on where it appears.
+An invented core material - model, exterior finish, leather, veneer or wheel -
+discards the whole proposal and the deterministic rules take over, because a
+configuration is a coherent set rather than a bag of parts. An invented option is
+dropped on its own and the rest of the proposal stands. Either way the rejection
+is returned to the caller and shown in the UI, so nothing disappears quietly.
 
 The model therefore contributes judgement, and can contribute nothing else.
 """
@@ -80,10 +86,14 @@ def propose_configuration(
 ) -> tuple[ProposedConfiguration | None, str, list[str]]:
     """Ask the LLM to configure from the catalogue.
 
-    Returns (proposal, source, rejected) where `rejected` lists any values the
-    model produced that are not in the catalogue. A proposal is only returned
-    when every core field validates, so a partially-hallucinated configuration
-    is discarded rather than silently patched.
+    Returns (proposal, source, rejected) where `rejected` lists every value the
+    model produced that is not in the catalogue.
+
+    A core material that does not exist discards the whole proposal and hands
+    back to the rules. An invented option is filtered out on its own and the
+    rest of the proposal is kept - options are additive, so dropping one leaves
+    a coherent commission, while a missing finish does not. Both kinds are
+    returned so the caller can report them.
     """
     catalogue = {
         "models": repo.names("models"),
