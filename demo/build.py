@@ -20,6 +20,7 @@ def swap(old, new):
 for name in ("agent.js", "backend.js", "rules.json"):
     shutil.copy(ROOT / "demo" / name, out)
 swap('"/static/app.css"', '"app.css"')
+swap('"/static/logo.svg"', '"logo.svg"')
 swap('</head>', '<style>.sidebar>.new-btn{min-width:0}@media(min-width:900px){.samples{grid-template-columns:1fr 1fr!important}}</style></head>')
 swap('<script src="/static/app.js"></script>', '<script src="agent.js"></script>\n<script src="backend.js"></script>\n<script src="app.js"></script>')
 

@@ -1,3 +1,5 @@
+<img src="app/static/logo.svg" width="76" height="76" alt="">
+
 # Luxury Concierge
 
 **[Try the live demo](https://srohitsuryaa21.github.io/luxury-concierge-agent/)**
